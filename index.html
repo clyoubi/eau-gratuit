@@ -16,31 +16,53 @@
 html,body{margin:0}
 body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
      background:var(--fond);color:var(--ink);-webkit-text-size-adjust:100%}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-header.top{display:flex;align-items:baseline;gap:10px;padding:18px 16px 10px;max-width:720px;margin:0 auto}
-header.top h1{font-size:17px;margin:0;letter-spacing:-.01em}
-header.top .who{margin-left:auto;font-size:12px;color:var(--muted)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
+header.top{position:sticky;top:0;z-index:20;background:var(--fond);
+  border-bottom:1px solid var(--line);padding:14px 14px 0}
+.bar1{display:flex;align-items:baseline;gap:10px;max-width:860px;margin:0 auto}
+.bar1 h1{font-size:16px;margin:0;letter-spacing:-.01em}
+.bar1 .who{margin-left:auto;font-size:11.5px;color:var(--muted)}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:860px;margin:10px auto 0;
+  scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav button{font:inherit;font-size:13.5px;padding:8px 13px;border:0;border-bottom:2px solid transparent;
+  background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
 h2{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .d{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:400}
 label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
 input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);
   border-radius:9px;background:var(--paper);color:var(--ink)}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
-.btn{font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:9px;
+.btn{font:inherit;padding:9px 15px;border:1px solid var(--line);border-radius:9px;
   background:var(--paper);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.lien{border:0;background:none;color:var(--muted);text-decoration:underline;padding:6px 0}
 .err{color:var(--neg);font-size:13px;margin:10px 0 0;min-height:1em}
 .note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.seg{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--line);
+  background:var(--paper);border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tuiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tuile{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--paper)}
-.tuile .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.tuile .v{font-size:19px;font-family:var(--mono);margin-top:3px;letter-spacing:-.02em}
-.tuile .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tuile{border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.tuile .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tuile .v{font-size:clamp(14px,4.2vw,18px);font-family:var(--mono);margin-top:3px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tuile .n{font-size:11px;color:var(--muted);margin-top:2px}
 .tuile.pos .v{color:var(--pos)}.tuile.neg .v{color:var(--neg)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  padding:6px 5px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:7px 5px;border-bottom:1px dotted var(--line);vertical-align:top}
+th.n,td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0;border-top:1.5px solid var(--ink)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+td small{display:block;color:var(--muted);font-size:11px;font-family:var(--mono)}
 .jour{display:flex;width:100%;text-align:left;gap:10px;align-items:center;
-  background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer;font:inherit;color:inherit}
+  background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;font:inherit;color:inherit}
 .jour:last-child{border-bottom:0}
 .jour .d{flex:1}.jour .d b{display:block;font-size:14.5px}
 .jour .d small{color:var(--muted);font-size:11.5px;font-family:var(--mono)}
@@ -48,38 +70,63 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .puce{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:3px}
 .puce.pos{color:var(--pos);border-color:#bfd8c9}.puce.neg{color:var(--neg);border-color:#edc9c5}
 .puce.warn{color:var(--warn);border-color:#e6d6b4}
-.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.seg button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);
-  background:var(--paper);border-radius:999px;cursor:pointer;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .lignes{list-style:none;margin:0;padding:0}
 .lignes li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:14px}
 .lignes li:last-child{border-bottom:0}
 .lignes .a{font-family:var(--mono);white-space:nowrap}
 .lignes li.tot{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:0;margin-top:3px;padding-top:9px}
 .grp{margin-bottom:16px}.grp h4{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.voile{position:fixed;inset:0;background:rgba(27,26,23,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.voile[hidden]{display:none}
-.fiche{background:var(--paper);border-radius:16px 16px 0 0;padding:20px;width:100%;max-width:720px;
-  max-height:88vh;overflow:auto}
-.fiche h3{margin:0 0 2px;font-size:18px}
-.quand{color:var(--muted);font-size:12.5px;margin:0 0 14px;font-family:var(--mono)}
 .verser{background:var(--or);border-radius:11px;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}
 .verser b{font-family:var(--mono);font-size:21px}
+.navjour{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.navjour b{flex:1;text-align:center;font-size:15px}
 .vide{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 10px}
-@media (min-width:560px){.tuiles{grid-template-columns:repeat(4,1fr)}.voile{align-items:center}.fiche{border-radius:16px}}
+.barre{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.barre i{display:block;height:100%;background:var(--ink)}
+@media (min-width:600px){.tuiles{grid-template-columns:repeat(4,1fr)}}
+/* Impression : seul le rapport sort, en pleine page. */
+@media print{
+  header.top, .seg, #btnSortie, .noprint{display:none!important}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;border-radius:0;padding:0 0 10px;margin:0 0 14px;break-inside:avoid}
+  h2{border-bottom:1px solid #999;padding-bottom:3px}
+  table{font-size:10.5px;width:100%}
+  .scroll{overflow:visible!important}
+  td,th{padding:4px 4px}
+  .verser{background:#f4e7d0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tuiles{grid-template-columns:repeat(4,1fr)}
+  .tuile{border-color:#bbb}
+  a[href]:after{content:""}
+}
+.imprime{display:none}
+@media print{.imprime{display:block;margin-bottom:14px}
+  .imprime h1{font-size:18px;margin:0 0 2px}
+  .imprime p{margin:0;color:#555;font-size:11.5px}}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <h1>Eau Gratuit</h1>
-  <span class="who" id="qui"></span>
+  <div class="bar1">
+    <h1>Eau Gratuit</h1>
+    <span class="who" id="qui"></span>
+  </div>
+  <nav id="nav" hidden>
+    <button data-v="synthese" aria-selected="true">Synthèse</button>
+    <button data-v="journee" aria-selected="false">Journée</button>
+    <button data-v="departements" aria-selected="false">Départements</button>
+    <button data-v="bar" aria-selected="false">Bar</button>
+    <button data-v="cuisine" aria-selected="false">Cuisine</button>
+    <button data-v="caisse" aria-selected="false">Caisse</button>
+    <button data-v="factures" aria-selected="false">Factures</button>
+    <button data-v="rentabilite" aria-selected="false">Rentabilité</button>
+    <button data-v="semaine" aria-selected="false">Semaines</button>
+  </nav>
 </header>
 
 <div class="wrap">
 
-  <!-- connexion -->
   <div class="card" id="pConnexion" hidden>
     <h2>Connexion</h2>
     <p class="note" id="cfgNote"></p>
@@ -90,7 +137,7 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
       <input id="key" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…">
     </div>
     <label for="mail">E-mail</label>
-    <input id="mail" type="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="toi@exemple.com">
+    <input id="mail" type="email" autocapitalize="off" autocorrect="off" spellcheck="false">
     <label for="mdp">Mot de passe</label>
     <input id="mdp" type="password">
     <p class="err" id="errConn"></p>
@@ -100,7 +147,6 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
     </div>
   </div>
 
-  <!-- tableau de bord -->
   <div id="pBord" hidden>
     <div class="seg" id="seg">
       <button data-n="7" aria-pressed="true">7 jours</button>
@@ -108,27 +154,18 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
       <button data-n="30" aria-pressed="false">30 jours</button>
       <button data-n="0" aria-pressed="false">Tout</button>
     </div>
-    <div class="card">
-      <h2 id="titrePeriode">Période</h2>
-      <div class="tuiles" id="tuiles"></div>
-    </div>
-    <div class="card">
-      <h2 id="titreListe">Journées</h2>
-      <div id="liste"></div>
-    </div>
-    <p class="note" id="pied"></p>
-    <p style="margin:14px 0 30px"><button class="btn lien" id="btnSortie">Se déconnecter</button></p>
+    <div id="vue"></div>
+    <p style="margin:18px 0 0"><button class="btn lien" id="btnSortie">Se déconnecter</button></p>
   </div>
 
 </div>
-
-<div class="voile" id="voile" hidden><div class="fiche" id="fiche"></div></div>
 
 <script>
 (function(){
 "use strict";
 var CLE = "eaugratuit.suivi";
-var cfg = null, jeton = null, refresh = null, expire = 0, journees = [], nJours = 7;
+var cfg = null, jeton = null, refresh = null, expire = 0;
+var journees = [], nJours = 7, vue = "synthese", iJour = 0, semChoisie = null, rechFact = "";
 
 function $(id){ return document.getElementById(id); }
 var fmt = new Intl.NumberFormat("fr-FR");
@@ -140,23 +177,21 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){
 function court(d){ var x=new Date(d+"T12:00:00");
   return x.toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"2-digit"}); }
 function heure(iso){ return iso ? new Date(iso).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "—"; }
+function lundi(d){ var x=new Date(d+"T12:00:00"); var j=(x.getDay()+6)%7; x.setDate(x.getDate()-j);
+  var z=new Date(x.getTime()-x.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); }
+var DEPS = ["bar","cuisine","billard","general"];
+var DEP_LIB = {bar:"Bar", cuisine:"Cuisine", billard:"Billard", general:"Général"};
 
 /* ------------------------------------------------- stockage local */
 function charge(){
-  try{
-    var r = JSON.parse(localStorage.getItem(CLE) || "null");
-    if(r){ cfg = r.cfg || null; refresh = r.refresh || null; }
-  }catch(e){}
+  try{ var r = JSON.parse(localStorage.getItem(CLE) || "null");
+       if(r){ cfg = r.cfg || null; refresh = r.refresh || null; } }catch(e){}
 }
-function garde(){
-  try{ localStorage.setItem(CLE, JSON.stringify({cfg:cfg, refresh:refresh})); }catch(e){}
-}
-function oublie(){
-  refresh = null; jeton = null; expire = 0;
-  try{ localStorage.setItem(CLE, JSON.stringify({cfg:cfg, refresh:null})); }catch(e){}
-}
+function garde(){ try{ localStorage.setItem(CLE, JSON.stringify({cfg:cfg, refresh:refresh})); }catch(e){} }
+function oublie(){ refresh = null; jeton = null; expire = 0;
+  try{ localStorage.setItem(CLE, JSON.stringify({cfg:cfg, refresh:null})); }catch(e){} }
 
-/* ------------------------------------------------- décodage Firestore */
+/* ------------------------------------------------- Firestore */
 function dec(v){
   if(!v || typeof v !== "object") return null;
   if("nullValue" in v) return null;
@@ -170,12 +205,26 @@ function dec(v){
   return null;
 }
 function decDoc(f){ var o = {}; Object.keys(f).forEach(function(k){ o[k] = dec(f[k]); }); return o; }
-
-/* ------------------------------------------------- authentification */
+function lis(r){
+  return r.json().then(function(d){
+    if(!r.ok){
+      var m = (d.error && d.error.message) || ("erreur " + r.status);
+      throw new Error({
+        EMAIL_NOT_FOUND:"Cet e-mail n'a pas de compte sur ce projet.",
+        INVALID_PASSWORD:"Mot de passe incorrect.",
+        INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",
+        USER_DISABLED:"Ce compte est désactivé.",
+        TOO_MANY_ATTEMPTS_TRY_LATER:"Trop de tentatives. Réessaie dans un moment.",
+        API_KEY_INVALID:"Clé d'API invalide — vérifie la Web API Key du projet.",
+        PERMISSION_DENIED:"Les règles Firestore refusent la lecture à ce compte."
+      }[m] || m);
+    }
+    return d;
+  });
+}
 function auth(email, mdp){
   return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" +
-      encodeURIComponent(cfg.key), {
-    method:"POST", headers:{"Content-Type":"application/json"},
+      encodeURIComponent(cfg.key), {method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({email:email, password:mdp, returnSecureToken:true})
   }).then(lis).then(function(d){
     jeton = d.idToken; refresh = d.refreshToken;
@@ -190,38 +239,17 @@ function rafraichis(){
     body: JSON.stringify({grant_type:"refresh_token", refresh_token:refresh})
   }).then(lis).then(function(d){
     jeton = d.id_token; refresh = d.refresh_token;
-    expire = Date.now() + (+d.expires_in || 3600) * 1000;
-    garde();
-  });
-}
-function lis(r){
-  return r.json().then(function(d){
-    if(!r.ok){
-      var m = (d.error && d.error.message) || ("erreur " + r.status);
-      throw new Error({
-        EMAIL_NOT_FOUND:"Cet e-mail n'a pas de compte sur ce projet.",
-        INVALID_PASSWORD:"Mot de passe incorrect.",
-        INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",
-        USER_DISABLED:"Ce compte est désactivé.",
-        TOO_MANY_ATTEMPTS_TRY_LATER:"Trop de tentatives. Réessaie dans un moment.",
-        API_KEY_INVALID:"Clé d'API invalide — vérifie la Web API Key du projet.",
-        "PERMISSION_DENIED":"Les règles Firestore refusent la lecture à ce compte."
-      }[m] || m);
-    }
-    return d;
+    expire = Date.now() + (+d.expires_in || 3600) * 1000; garde();
   });
 }
 function jetonValide(){
   if(jeton && Date.now() < expire - 60000) return Promise.resolve(jeton);
   return rafraichis().then(function(){ return jeton; });
 }
-
-/* ------------------------------------------------- lecture des journées */
 function lisJournees(){
   return jetonValide().then(function(t){
-    var url = "https://firestore.googleapis.com/v1/projects/" + cfg.pid +
-              "/databases/(default)/documents/journees?pageSize=300";
-    return fetch(url, {headers:{Authorization:"Bearer " + t}}).then(lis);
+    return fetch("https://firestore.googleapis.com/v1/projects/" + cfg.pid +
+      "/databases/(default)/documents/journees?pageSize=300", {headers:{Authorization:"Bearer " + t}}).then(lis);
   }).then(function(d){
     journees = (d.documents || []).map(function(doc){
       var o = decDoc(doc.fields || {});
@@ -231,14 +259,66 @@ function lisJournees(){
   });
 }
 
+/* ------------------------------------------------- agrégats */
+function selection(){ return nJours ? journees.slice(0, nJours) : journees.slice(); }
+function totaux(L){
+  var T = {ca:0,marge:0,net:0,dep:0,om:0,momo:0,especes:0,bar:0,cui:0,bil:0,
+           ecart:0,nEc:0,manques:0,bouteilles:0,plats:0,achats:0,marche:0,
+           verse:0,utilise:0,entrees:0,rembours:0};
+  L.forEach(function(j){
+    T.ca += +j.caTotal||0; T.marge += +j.marge||0; T.net += +j.net||0;
+    T.dep += +j.depenses||0; T.om += +j.orangeMoney||0; T.momo += +j.mtnMomo||0;
+    T.bar += +j.caBar||0; T.cui += +j.caCuisine||0; T.bil += +j.billard||0;
+    T.bouteilles += +j.bouteilles||0; T.plats += +j.plats||0;
+    var c = j.detailCaisse || {};
+    T.achats += +c.achats||0; T.marche += +c.marche||0;
+    T.entrees += +c.entrees||0; T.rembours += +c.rembours||0;
+    var k = j.coffre || {};
+    T.verse += +k.verse||0; T.utilise += +k.utilise||0;
+    if(j.especesComptees){ T.ecart += +j.ecart||0; T.nEc++; if((+j.ecart||0) < 0) T.manques++; }
+  });
+  T.especes = T.ca - T.om - T.momo;
+  T.charges = L.reduce(function(a,j){ return a + (+j.chargesJour||0); }, 0);
+  T.taux = T.ca ? T.marge / T.ca : 0;
+  T.resultat = T.marge - T.dep - T.charges;
+  T.seuil = T.taux > 0 && L.length
+    ? ((T.charges / L.length) + (T.dep / L.length)) / T.taux : null;
+  T.caJour = L.length ? T.ca / L.length : 0;
+  return T;
+}
+function parDepartement(L){
+  var T = {}; DEPS.forEach(function(k){ T[k] = {recettes:0, depenses:0, net:0, marge:0}; });
+  L.forEach(function(j){
+    var D = j.departements || {}, M = j.marges || {};
+    DEPS.forEach(function(k){
+      if(D[k]){ T[k].recettes += +D[k].recettes||0; T[k].depenses += +D[k].depenses||0; T[k].net += +D[k].net||0; }
+      if(M[k] != null) T[k].marge += +M[k]||0;
+    });
+  });
+  return T;
+}
+function groupe(L, champ, cle){
+  var m = {};
+  L.forEach(function(j){
+    (j[champ] || []).forEach(function(x){
+      var k = x[cle];
+      if(!m[k]) m[k] = {n:k, c:x.c || "", q:0, ca:0, mg:0};
+      m[k].q += +x.q||0; m[k].ca += +x.ca||0; m[k].mg += +x.mg||0;
+    });
+  });
+  return Object.keys(m).map(function(k){ return m[k]; }).sort(function(a,b){ return b.ca - a.ca; });
+}
+function detailManquant(L){ return L.length && !L.some(function(j){ return j.detailBar; }); }
+
 /* ------------------------------------------------- écrans */
 function montreConnexion(msg){
-  $("pConnexion").hidden = false; $("pBord").hidden = true; $("qui").textContent = "";
+  $("pConnexion").hidden = false; $("pBord").hidden = true; $("nav").hidden = true;
+  $("qui").textContent = "";
   var complet = !!(cfg && cfg.pid && cfg.key);
   $("champsProjet").hidden = complet;
   $("btnProjet").hidden = !complet;
   $("cfgNote").textContent = complet
-    ? "Projet " + cfg.pid + ". Connecte-toi avec le compte de consultation créé dans Firebase."
+    ? "Projet " + cfg.pid + ". Connecte-toi avec ton compte de consultation."
     : "Première ouverture : renseigne le projet Firebase du bar, une seule fois.";
   if(cfg && cfg.pid) $("pid").value = cfg.pid;
   if(cfg && cfg.key) $("key").value = cfg.key;
@@ -246,109 +326,558 @@ function montreConnexion(msg){
   $("errConn").textContent = msg || "";
 }
 function montreBord(){
-  $("pConnexion").hidden = true; $("pBord").hidden = false;
+  $("pConnexion").hidden = true; $("pBord").hidden = false; $("nav").hidden = false;
   $("qui").textContent = (cfg && cfg.email) || "";
-  rendBord();
-}
-
-function rendBord(){
-  var L = nJours ? journees.slice(0, nJours) : journees.slice();
-  var T = L.reduce(function(a,j){
-    a.ca += +j.caTotal||0; a.marge += +j.marge||0; a.net += +j.net||0;
-    a.dep += +j.depenses||0; a.om += +j.orangeMoney||0; a.momo += +j.mtnMomo||0;
-    a.bar += +j.caBar||0; a.cui += +j.caCuisine||0; a.bil += +j.billard||0;
-    if(j.especesComptees){ a.ecart += +j.ecart||0; a.nEc++; if((+j.ecart||0) < 0) a.manques++; }
-    return a;
-  }, {ca:0,marge:0,net:0,dep:0,om:0,momo:0,bar:0,cui:0,bil:0,ecart:0,nEc:0,manques:0});
-
-  $("titrePeriode").textContent = L.length
-    ? "Du " + court(L[L.length-1].date) + " au " + court(L[0].date)
-    : "Période";
-  $("tuiles").innerHTML =
-    tuile("Chiffre d'affaires", F(T.ca), L.length ? F(T.ca/L.length) + " par jour" : "—") +
-    tuile("Marge brute", F(T.marge), pct(T.marge, T.ca) + " du CA") +
-    tuile("Revenu net", F(T.net), "après " + F(T.dep) + " de dépenses", T.net >= 0 ? "pos" : "neg") +
-    tuile("Écart de caisse", T.nEc ? Fs(T.ecart) : "—",
-          T.manques ? T.manques + " jour(s) en manquant" : "aucun manquant",
-          T.ecart < 0 ? "neg" : (T.ecart > 0 ? "pos" : ""));
-
-  $("titreListe").textContent = L.length
-    ? L.length + " journée" + (L.length > 1 ? "s" : "") : "Journées";
-  $("liste").innerHTML = L.length ? L.map(function(j,i){
-    var e = +j.ecart||0;
-    var p = j.statut !== "cloturee" ? '<span class="puce warn">en cours</span>'
-          : (!j.especesComptees ? '<span class="puce">non pointée</span>'
-          : (e === 0 ? '<span class="puce pos">caisse juste</span>'
-                     : '<span class="puce ' + (e < 0 ? "neg" : "") + '">' + Fs(e) + "</span>"));
-    return '<button class="jour" data-i="' + i + '">' +
-      '<span class="d"><b>' + court(j.date) + "</b><small>" + heure(j.ouvertA) + " → " +
-        (j.clotureA ? heure(j.clotureA) : "en cours") + "</small></span>" +
-      '<span class="m"><b>' + F(j.caTotal) + "</b>" + p + "</span></button>";
-  }).join("") : '<div class="vide">Aucune journée publiée.<br>Le poste du bar publie à chaque clôture, et toutes les 5 minutes tant que le service est ouvert.</div>';
-
-  $("pied").textContent = "Bar " + F(T.bar) + " · cuisine " + F(T.cui) + " · billard " + F(T.bil) +
-    " · électronique " + F(T.om + T.momo) + " (OM " + F(T.om) + ", MoMo " + F(T.momo) + ").";
-  $("liste").dataset.src = JSON.stringify(L.map(function(j){ return j.date; }));
+  rend();
 }
 function tuile(k, v, n, cls){
   return '<div class="tuile ' + (cls||"") + '"><div class="k">' + k + '</div><div class="v">' +
     v + '</div><div class="n">' + n + "</div></div>";
 }
+function carte(titre, droite, corps){
+  return '<div class="card"><h2>' + titre + (droite ? '<span class="d">' + droite + "</span>" : "") +
+         "</h2>" + corps + "</div>";
+}
+function avertDetail(L){
+  return detailManquant(L)
+    ? '<p class="note">Ces journées ont été publiées par une version plus ancienne du poste : ' +
+      'elles n\'ont pas le détail. Sur le PC du bar, Référentiel → Suivi à distance → ' +
+      '<b>Tout republier</b>.</p>' : "";
+}
 
-/* ------------------------------------------------- fiche d'une journée */
-function ouvre(j){
+function rend(){
+  var L = selection(), T = totaux(L);
+  $("seg").style.display = (vue === "journee" || vue === "rapport" || vue === "factures") ? "none" : "";
+  var titre = L.length ? "Du " + court(L[L.length-1].date) + " au " + court(L[0].date) : "Aucune journée";
+  var h = "";
+
+  if(vue === "synthese"){
+    h += carte("Période", titre,
+      '<div class="tuiles">' +
+      tuile("Chiffre d'affaires", F(T.ca), L.length ? F(T.ca/L.length) + " par jour" : "—") +
+      tuile("Marge brute", F(T.marge), pct(T.marge, T.ca) + " du CA") +
+      tuile("Revenu net", F(T.net), "après " + F(T.dep) + " de dépenses", T.net >= 0 ? "pos" : "neg") +
+      tuile("Écart de caisse", T.nEc ? Fs(T.ecart) : "—",
+            T.manques ? T.manques + " jour(s) en manquant" : "aucun manquant",
+            T.ecart < 0 ? "neg" : (T.ecart > 0 ? "pos" : "")) +
+      '</div>' +
+      '<div class="tuiles" style="margin-top:10px">' +
+      tuile("Bar", F(T.bar), pct(T.bar, T.ca) + " du CA") +
+      tuile("Cuisine", F(T.cui), pct(T.cui, T.ca) + " du CA") +
+      tuile("Billard", F(T.bil), pct(T.bil, T.ca) + " du CA") +
+      tuile("Électronique", F(T.om + T.momo), "OM " + F(T.om) + " · MoMo " + F(T.momo)) +
+      '</div>');
+
+    h += carte(L.length + " journée" + (L.length>1?"s":""), "",
+      (L.length ? L.map(function(j,i){
+        var e = +j.ecart||0;
+        var p = j.statut !== "cloturee" ? '<span class="puce warn">en cours</span>'
+              : (!j.especesComptees ? '<span class="puce">non pointée</span>'
+              : (e === 0 ? '<span class="puce pos">caisse juste</span>'
+                         : '<span class="puce ' + (e<0?"neg":"") + '">' + Fs(e) + "</span>"));
+        return '<button class="jour" data-i="' + i + '">' +
+          '<span class="d"><b>' + court(j.date) + "</b><small>" + heure(j.ouvertA) + " → " +
+            (j.clotureA ? heure(j.clotureA) : "en cours") + "</small></span>" +
+          '<span class="m"><b>' + F(j.caTotal) + "</b>" + p + "</span></button>";
+      }).join("")
+       : '<div class="vide">Aucune journée publiée.<br>Le poste publie à chaque clôture, et toutes les 5 minutes tant que le service est ouvert.</div>'));
+  }
+
+  else if(vue === "journee"){
+    if(!journees.length){ h = carte("Journée","", '<div class="vide">Aucune journée publiée.</div>'); }
+    else{
+      if(iJour < 0) iJour = 0;
+      if(iJour > journees.length-1) iJour = journees.length-1;
+      h += ficheJour(journees[iJour]);
+    }
+  }
+
+  else if(vue === "departements"){
+    var D = parDepartement(L);
+    h += carte("Par département", titre,
+      '<div class="scroll"><table><thead><tr><th>Département</th><th class="n">CA</th>' +
+      '<th class="n">Part</th><th class="n">Marge</th><th class="n">Taux</th>' +
+      '<th class="n">Dépenses</th><th class="n">Résultat</th></tr></thead><tbody>' +
+      DEPS.map(function(k){
+        var x = D[k], vide = !x.recettes && !x.depenses;
+        var res = x.marge - x.depenses;
+        return '<tr' + (vide?' style="opacity:.5"':'') + '><td>' + DEP_LIB[k] + '</td>' +
+          '<td class="n">' + (x.recettes?F(x.recettes):"—") + '</td>' +
+          '<td class="n">' + (x.recettes?pct(x.recettes,T.ca):"—") + '</td>' +
+          '<td class="n">' + (x.marge?F(x.marge):"—") + '</td>' +
+          '<td class="n">' + (x.recettes?pct(x.marge,x.recettes):"—") + '</td>' +
+          '<td class="n">' + (x.depenses?F(x.depenses):"—") + '</td>' +
+          '<td class="n">' + (vide?"—":F(res)) + '</td></tr>';
+      }).join("") +
+      '</tbody><tfoot><tr><td>Total</td><td class="n">' + F(T.ca) + '</td><td class="n">100 %</td>' +
+      '<td class="n">' + F(T.marge) + '</td><td class="n">' + pct(T.marge,T.ca) + '</td>' +
+      '<td class="n">' + F(T.dep) + '</td><td class="n">' + F(T.marge-T.dep) + '</td></tr></tfoot></table></div>' +
+      '<p class="note">Résultat = marge dégagée moins les dépenses imputées au département. ' +
+      'Capital engagé en stock sur la période : ' + F(T.achats + T.marche) +
+      ' (' + F(T.achats) + ' de casiers, ' + F(T.marche) + ' de marché).</p>');
+  }
+
+  else if(vue === "bar"){
+    var B = groupe(L, "detailBar", "n"), tq = 0, tca = 0, tmg = 0;
+    B.forEach(function(x){ tq += x.q; tca += x.ca; tmg += x.mg; });
+    h += carte("Rentabilité par boisson", titre, avertDetail(L) +
+      (B.length ? '<div class="scroll"><table><thead><tr><th>Boisson</th><th class="n">Qté</th>' +
+        '<th class="n">CA</th><th class="n">Marge</th><th class="n">Taux</th><th class="n">Part</th></tr></thead><tbody>' +
+        B.map(function(x){
+          return '<tr><td>' + esc(x.n) + (x.c?'<small>'+esc(x.c)+'</small>':"") + '</td>' +
+            '<td class="n">' + x.q + '</td><td class="n">' + F(x.ca) + '</td>' +
+            '<td class="n">' + F(x.mg) + '</td><td class="n">' + pct(x.mg,x.ca) + '</td>' +
+            '<td class="n">' + pct(x.ca,tca) +
+            '<div class="barre"><i style="width:' + (tca? Math.round(x.ca/tca*100):0) + '%"></i></div></td></tr>';
+        }).join("") +
+        '</tbody><tfoot><tr><td>Total bar</td><td class="n">' + tq + '</td><td class="n">' + F(tca) +
+        '</td><td class="n">' + F(tmg) + '</td><td class="n">' + pct(tmg,tca) + '</td><td></td></tr></tfoot></table></div>'
+        : '<div class="vide">Aucune vente de boisson sur cette période.</div>'));
+  }
+
+  else if(vue === "cuisine"){
+    var C = groupe(L, "detailCuisine", "n"), cq = 0, cca = 0, cmg = 0;
+    C.forEach(function(x){ cq += x.q; cca += x.ca; cmg += x.mg; });
+    h += carte("Plats servis", titre, avertDetail(L) +
+      (C.length ? '<div class="scroll"><table><thead><tr><th>Plat</th><th class="n">Servis</th>' +
+        '<th class="n">CA</th><th class="n">Marge</th><th class="n">Taux</th><th class="n">Part</th></tr></thead><tbody>' +
+        C.map(function(x){
+          return '<tr><td>' + esc(x.n) + '</td><td class="n">' + x.q + '</td>' +
+            '<td class="n">' + F(x.ca) + '</td><td class="n">' + F(x.mg) + '</td>' +
+            '<td class="n">' + pct(x.mg,x.ca) + '</td>' +
+            '<td class="n">' + pct(x.ca,cca) +
+            '<div class="barre"><i style="width:' + (cca? Math.round(x.ca/cca*100):0) + '%"></i></div></td></tr>';
+        }).join("") +
+        '</tbody><tfoot><tr><td>Total cuisine</td><td class="n">' + cq + '</td><td class="n">' + F(cca) +
+        '</td><td class="n">' + F(cmg) + '</td><td class="n">' + pct(cmg,cca) + '</td><td></td></tr></tfoot></table></div>'
+        : '<div class="vide">Aucun plat servi sur cette période.</div>') +
+      '<p class="note">Coût du marché sur la période : ' + F(T.marche) + '.</p>');
+  }
+
+  else if(vue === "caisse"){
+    var dep = [];
+    L.forEach(function(j){ (j.detailDepenses || []).forEach(function(m){
+      dep.push({date:j.date, l:m.l, d:m.d, s:m.s, m:+m.m||0}); }); });
+    var parMotif = {};
+    dep.forEach(function(m){
+      var k = DEP_LIB[m.d] + " · " + m.l;
+      parMotif[k] = (parMotif[k] || 0) + m.m;
+    });
+    var motifs = Object.keys(parMotif).sort(function(a,b){ return parMotif[b] - parMotif[a]; });
+    var dernier = L.length ? L[0] : null;
+
+    h += carte("Les deux caisses", titre,
+      '<div class="tuiles">' +
+      tuile("Fond de caisse", dernier ? F((dernier.detailCaisse||{}).fondDemain || 0) : "—", "au dernier soir") +
+      tuile("Caisse mise de côté", dernier ? F((dernier.coffre||{}).solde || 0) : "—", "solde au dernier soir") +
+      tuile("Mis de côté", F(T.verse), "versements de clôture") +
+      tuile("Utilisé", F(T.utilise), "depuis la caisse mise de côté", T.utilise?"neg":"") +
+      '</div>');
+
+    h += carte("Encaissements", titre,
+      '<ul class="lignes">' +
+      '<li><span>Espèces</span><span class="a">' + F(T.especes) + '</span></li>' +
+      '<li><span>Orange Money</span><span class="a">' + F(T.om) + '</span></li>' +
+      '<li><span>MTN MoMo</span><span class="a">' + F(T.momo) + '</span></li>' +
+      '<li class="tot"><span>Total encaissé</span><span class="a">' + F(T.ca) + '</span></li>' +
+      '</ul><p class="note">Électronique : ' + F(T.om+T.momo) + ' (' + pct(T.om+T.momo, T.ca) + ' du CA).</p>');
+
+    h += carte("Dépenses par motif", F(T.dep), avertDetail(L) +
+      (motifs.length ? '<ul class="lignes">' + motifs.map(function(k){
+          return '<li><span>' + esc(k) + '</span><span class="a">' + F(parMotif[k]) + '</span></li>';
+        }).join("") + '<li class="tot"><span>Total</span><span class="a">' + F(T.dep) + '</span></li></ul>'
+        : '<div class="vide">Aucune dépense sur cette période.</div>'));
+
+    h += carte("Chaque dépense", dep.length + " ligne" + (dep.length>1?"s":""),
+      (dep.length ? '<div class="scroll"><table><thead><tr><th>Jour</th><th>Département</th>' +
+        '<th>Motif</th><th>Payé depuis</th><th class="n">Montant</th></tr></thead><tbody>' +
+        dep.map(function(m){
+          return '<tr><td>' + court(m.date) + '</td><td>' + DEP_LIB[m.d] + '</td>' +
+            '<td>' + esc(m.l) + '</td><td>' + (m.s === "coffre" ? "caisse mise de côté" : "fond du jour") + '</td>' +
+            '<td class="n">' + F(m.m) + '</td></tr>';
+        }).join("") + '</tbody></table></div>' : '<div class="vide">Rien à afficher.</div>'));
+  }
+
+  else if(vue === "factures"){
+    var FL = [];
+    journees.forEach(function(j){
+      (j.factures || []).forEach(function(f){ FL.push({date:j.date, f:f}); });
+    });
+    FL.sort(function(a,b){
+      if(!!a.f.p !== !!b.f.p) return a.f.p ? 1 : -1;
+      return a.date < b.date ? 1 : -1;
+    });
+    var dues = FL.filter(function(x){ return !x.f.p; });
+    var due = dues.reduce(function(a,x){ return a + (+x.f.m||0); }, 0);
+    var parDep = {}; DEPS.forEach(function(k){ parDep[k] = 0; });
+    dues.forEach(function(x){ parDep[DEP_LIB[x.f.d] ? x.f.d : "general"] += (+x.f.m||0); });
+    var q2 = (rechFact || "").trim().toLowerCase();
+    var vis = FL.filter(function(x){
+      if(!q2) return true;
+      return [x.f.n, x.f.t, x.f.c, DEP_LIB[x.f.d], x.date]
+        .map(function(v){ return String(v||"").toLowerCase(); }).join(" ").indexOf(q2) >= 0;
+    });
+
+    h += carte("Ardoise", due ? F(due) + " dus" : "tout est réglé",
+      '<div class="tuiles">' +
+      tuile("Encore dues", F(due), dues.length + " facture(s)", due?"neg":"pos") +
+      tuile("Bar", F(parDep.bar), "non réglé") +
+      tuile("Cuisine", F(parDep.cuisine), "non réglé") +
+      tuile("Réglées", F(FL.filter(function(x){ return x.f.p; }).reduce(function(a,x){ return a+(+x.f.m||0); },0)),
+            FL.filter(function(x){ return x.f.p; }).length + " facture(s)", "pos") +
+      '</div>' +
+      '<input id="rechFact" placeholder="Chercher un nom, un numéro, une commande…" value="' +
+        esc(rechFact) + '" style="margin-top:14px">' +
+      (vis.length
+        ? '<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Jour</th><th>Client</th>' +
+          '<th>Commande</th><th>Département</th><th class="n">Montant</th><th>État</th></tr></thead><tbody>' +
+          vis.map(function(x){
+            return '<tr' + (x.f.p?' style="opacity:.55"':'') + '><td>' + court(x.date) + '</td>' +
+              '<td>' + esc(x.f.n||"—") + (x.f.t?'<small>'+esc(x.f.t)+'</small>':"") + '</td>' +
+              '<td>' + esc(x.f.c||"—") + '</td><td>' + (DEP_LIB[x.f.d]||"Général") + '</td>' +
+              '<td class="n">' + F(x.f.m) + '</td>' +
+              '<td>' + (x.f.p ? '<span class="puce pos">réglée</span>'
+                              : '<span class="puce neg">en attente</span>') + '</td></tr>';
+          }).join("") + '</tbody></table></div>'
+        : '<div class="vide">' + (q2 ? "Rien ne correspond à cette recherche."
+            : "Aucune facture impayée. Tant mieux.") + '</div>') +
+      '<p class="note">Le règlement se saisit au bar : l\'argent entre dans la caisse de ce jour-là. ' +
+      'Ces ventes sont dans le chiffre d\'affaires ; elles sont retirées des espèces attendues du jour.</p>');
+  }
+
+  else if(vue === "rentabilite"){
+    var dernier2 = L.length ? L[0] : null;
+    var mois = dernier2 ? (+dernier2.chargesMois||0) : 0;
+    var det = (dernier2 && dernier2.chargesDetail) || [];
+    var secu = (T.seuil !== null && T.ca) ? (T.ca - T.seuil*L.length) / T.ca : null;
+
+    h += carte("Rentabilité", titre,
+      '<div class="tuiles">' +
+      tuile("Résultat net", F(T.resultat), L.length + " jour(s), charges comprises", T.resultat>=0?"pos":"neg") +
+      tuile("Recette minimale", T.seuil===null ? "—" : F(T.seuil), "par jour, pour tout couvrir") +
+      tuile("Recette réelle", F(T.caJour), "par jour en moyenne",
+            T.seuil!==null && T.caJour>=T.seuil ? "pos":"neg") +
+      tuile("Marge de sécurité", secu===null ? "—" : Math.round(secu*100)+" %",
+            secu===null ? "—" : (secu>=0 ? "au-dessus du seuil" : "en dessous"), secu>=0?"pos":"neg") +
+      '</div>' +
+      '<p class="note" style="margin-top:12px">' + (T.resultat >= 0
+        ? "Sur cette période, le restaurant <b>gagne de l'argent</b> : " + F(T.resultat) + " une fois tout payé."
+        : "Sur cette période, le restaurant <b>perd de l'argent</b> : " + F(-T.resultat) + " manquent pour tout couvrir.") + '</p>' +
+      '<ul class="lignes" style="margin-top:8px">' +
+      '<li><span>Chiffre d\'affaires</span><span class="a">' + F(T.ca) + '</span></li>' +
+      '<li><span>Marge brute <span style="color:var(--muted)">' + pct(T.marge,T.ca) + '</span></span><span class="a">' + F(T.marge) + '</span></li>' +
+      '<li><span>Dépenses variables</span><span class="a" style="color:var(--neg)">−' + F(T.dep) + '</span></li>' +
+      '<li><span>Charges fixes <span style="color:var(--muted)">' + (mois? F(mois)+" par mois" : "non saisies") + '</span></span>' +
+        '<span class="a" style="color:var(--neg)">−' + F(T.charges) + '</span></li>' +
+      '<li class="tot"><span>Résultat net</span><span class="a">' + F(T.resultat) + '</span></li></ul>' +
+      (T.seuil !== null
+        ? '<p class="note">Il faut <b>' + F(T.seuil) + '</b> de recette par jour, <b>' + F(T.seuil*7) +
+          '</b> par semaine, <b>' + F(T.seuil*30.44) + '</b> par mois. ' +
+          (T.caJour >= T.seuil ? "Tu es au-dessus de " + F(T.caJour - T.seuil) + " par jour."
+                               : "Il manque " + F(T.seuil - T.caJour) + " par jour.") + '</p>'
+        : '<p class="note">Pas assez de données pour calculer un seuil.</p>'));
+
+    if(det.length){
+      var parType = {};
+      det.forEach(function(c){ parType[c.t] = (parType[c.t]||0) + (+c.m||0); });
+      h += carte("Charges fixes", F(mois) + " par mois",
+        '<div class="scroll"><table><thead><tr><th>Charge</th><th>Type</th>' +
+        '<th class="n">Par mois</th><th class="n">Par jour</th></tr></thead><tbody>' +
+        det.slice().sort(function(a,b){ return b.m - a.m; }).map(function(c){
+          return '<tr><td>' + esc(c.l) + '</td><td>' + esc(c.t) + '</td>' +
+            '<td class="n">' + F(c.m) + '</td><td class="n">' + F(c.m*12/365) + '</td></tr>';
+        }).join("") +
+        '</tbody><tfoot><tr><td>Total</td><td></td><td class="n">' + F(mois) + '</td>' +
+        '<td class="n">' + F(mois*12/365) + '</td></tr></tfoot></table></div>' +
+        '<p class="note">Par poste : ' + Object.keys(parType).sort(function(a,b){ return parType[b]-parType[a]; })
+          .map(function(k){ return k + " " + F(parType[k]); }).join(" · ") + '.</p>');
+    }
+  }
+
+  else if(vue === "rapport"){
+    h += rapportSemaine(semChoisie);
+  }
+
+  else if(vue === "semaine"){
+    var sem = {};
+    journees.forEach(function(j){
+      var k = lundi(j.date);
+      if(!sem[k]) sem[k] = [];
+      sem[k].push(j);
+    });
+    var cles = Object.keys(sem).sort().reverse();
+    h += carte("Par semaine", cles.length + " semaine" + (cles.length>1?"s":""),
+      (cles.length ? '<div class="scroll"><table><thead><tr><th>Semaine</th><th class="n">Jours</th>' +
+        '<th class="n">CA</th><th class="n">Marge</th><th class="n">Taux</th><th class="n">Dépenses</th>' +
+        '<th class="n">Résultat</th><th class="n">Écart</th></tr></thead><tbody>' +
+        cles.map(function(k){
+          var S2 = totaux(sem[k]);
+          return '<tr data-sem="' + k + '" style="cursor:pointer"><td>' + court(k) + '<small>' + k + '</small></td>' +
+            '<td class="n">' + sem[k].length + '</td>' +
+            '<td class="n">' + F(S2.ca) + '</td><td class="n">' + F(S2.marge) + '</td>' +
+            '<td class="n">' + pct(S2.marge, S2.ca) + '</td>' +
+            '<td class="n">' + F(S2.dep) + '</td>' +
+            '<td class="n">' + F(S2.resultat) + '</td>' +
+            '<td class="n">' + (S2.nEc ? Fs(S2.ecart) : "—") + '</td></tr>';
+        }).join("") + '</tbody></table></div>'
+        : '<div class="vide">Aucune semaine à afficher.</div>') +
+      '<p class="note">Touche une semaine pour ouvrir son rapport complet, prêt à enregistrer en PDF. ' +
+      'La semaine va du lundi au dimanche, comme au bar.</p>');
+  }
+
+  $("vue").innerHTML = h;
+}
+
+/* ------------------------------------------------- rapport d'une semaine */
+function rapportSemaine(lun){
+  var L = journees.filter(function(j){ return lundi(j.date) === lun; })
+                  .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  if(!L.length) return carte("Semaine", court(lun), '<div class="vide">Aucune journée sur cette semaine.</div>');
+  var T = totaux(L), D = parDepartement(L);
+  var dim = (function(){ var d = new Date(lun + "T12:00:00"); d.setDate(d.getDate()+6);
+    var z = new Date(d.getTime() - d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); })();
+  var dernier = L[L.length-1];
+  var mois = +dernier.chargesMois || 0;
+  var capital = {bar:0, cuisine:0, billard:0, general:0};
+  L.forEach(function(j){ var c = j.detailCaisse || {};
+    capital.bar += +c.achats||0; capital.cuisine += +c.marche||0; });
+
+  var h = '<div class="imprime"><h1>Eau Gratuit — rapport de la semaine</h1>' +
+    '<p>Du ' + court(lun) + ' au ' + court(dim) + ' (' + lun + ' → ' + dim + ') · ' +
+    L.length + ' journée' + (L.length>1?"s":"") + ' · édité le ' + new Date().toLocaleString("fr-FR") + '</p></div>';
+
+  h += '<div class="card noprint"><div class="navjour">' +
+    '<button class="btn" id="semRetour">← Semaines</button>' +
+    '<b>' + court(lun) + ' → ' + court(dim) + '</b>' +
+    '<button class="btn primary" id="semPdf">Enregistrer en PDF</button></div>' +
+    '<p class="note" style="margin:0">Le bouton ouvre l\'impression de ton téléphone : choisis ' +
+    '« Enregistrer au format PDF ». Tu peux ensuite l\'envoyer par mail ou WhatsApp.</p></div>';
+
+  h += carte("Résultat par département", court(lun) + " → " + court(dim),
+    '<div class="scroll"><table><thead><tr><th>Département</th><th class="n">CA</th><th class="n">Part</th>' +
+    '<th class="n">Marge</th><th class="n">Taux</th><th class="n">Dépenses</th>' +
+    '<th class="n">Achats (capital)</th><th class="n">Résultat</th></tr></thead><tbody>' +
+    DEPS.map(function(k){
+      var x = D[k], cap = capital[k] || 0, res = x.marge - x.depenses;
+      var vide = !x.recettes && !x.depenses && !cap;
+      return '<tr' + (vide?' style="opacity:.5"':'') + '><td>' + DEP_LIB[k] + '</td>' +
+        '<td class="n">' + (x.recettes?F(x.recettes):"—") + '</td>' +
+        '<td class="n">' + (x.recettes?pct(x.recettes,T.ca):"—") + '</td>' +
+        '<td class="n">' + (x.marge?F(x.marge):"—") + '</td>' +
+        '<td class="n">' + (x.recettes?pct(x.marge,x.recettes):"—") + '</td>' +
+        '<td class="n">' + (x.depenses?F(x.depenses):"—") + '</td>' +
+        '<td class="n">' + (cap?F(cap):"—") + '</td>' +
+        '<td class="n">' + (vide?"—":F(res)) + '</td></tr>';
+    }).join("") +
+    '</tbody><tfoot><tr><td>Total</td><td class="n">' + F(T.ca) + '</td><td class="n">100 %</td>' +
+    '<td class="n">' + F(T.marge) + '</td><td class="n">' + pct(T.marge,T.ca) + '</td>' +
+    '<td class="n">' + F(T.dep) + '</td><td class="n">' + F(T.achats + T.marche) + '</td>' +
+    '<td class="n">' + F(T.marge - T.dep) + '</td></tr></tfoot></table></div>' +
+    '<p class="note">Résultat = marge dégagée moins les dépenses du département. Les achats sont du capital ' +
+    'engagé en stock, pas une dépense : ils reviennent dans la marge au fil des ventes.</p>');
+
+  h += carte("Encaissements et caisses", "",
+    '<div class="scroll"><table><tbody>' +
+    '<tr><td>Espèces</td><td class="n">' + F(T.especes) + '</td>' +
+      '<td>Fond de caisse au dimanche</td><td class="n">' + F((dernier.detailCaisse||{}).fondDemain||0) + '</td></tr>' +
+    '<tr><td>Orange Money</td><td class="n">' + F(T.om) + '</td>' +
+      '<td>Versé dans la caisse mise de côté</td><td class="n">' + F(T.verse) + '</td></tr>' +
+    '<tr><td>MTN MoMo</td><td class="n">' + F(T.momo) + '</td>' +
+      '<td>Utilisé depuis cette caisse</td><td class="n">−' + F(T.utilise) + '</td></tr>' +
+    '<tr><td><b>Total encaissé</b></td><td class="n"><b>' + F(T.ca) + '</b></td>' +
+      '<td><b>Solde de la caisse au dimanche</b></td><td class="n"><b>' + F((dernier.coffre||{}).solde||0) + '</b></td></tr>' +
+    '<tr><td>Électronique</td><td class="n">' + F(T.om+T.momo) + ' (' + pct(T.om+T.momo,T.ca) + ')</td>' +
+      '<td>Écart de caisse cumulé</td><td class="n">' + (T.nEc?Fs(T.ecart):"—") + '</td></tr>' +
+    '</tbody></table></div>');
+
+  h += carte("Détail par journée", "",
+    '<div class="scroll"><table><thead><tr><th>Jour</th><th class="n">Bar</th><th class="n">Cuisine</th>' +
+    '<th class="n">Billard</th><th class="n">CA</th><th class="n">Marge</th><th class="n">Dépenses</th>' +
+    '<th class="n">Écart</th></tr></thead><tbody>' +
+    L.map(function(j){
+      return '<tr><td>' + court(j.date) + '</td><td class="n">' + F(j.caBar) + '</td>' +
+        '<td class="n">' + F(j.caCuisine) + '</td><td class="n">' + F(j.billard) + '</td>' +
+        '<td class="n">' + F(j.caTotal) + '</td><td class="n">' + F(j.marge) + '</td>' +
+        '<td class="n">' + F(j.depenses) + '</td>' +
+        '<td class="n">' + (j.especesComptees ? Fs(j.ecart) : "—") + '</td></tr>';
+    }).join("") +
+    '</tbody><tfoot><tr><td>Total</td><td class="n">' + F(D.bar.recettes) + '</td>' +
+    '<td class="n">' + F(D.cuisine.recettes) + '</td><td class="n">' + F(D.billard.recettes) + '</td>' +
+    '<td class="n">' + F(T.ca) + '</td><td class="n">' + F(T.marge) + '</td>' +
+    '<td class="n">' + F(T.dep) + '</td><td class="n">' + (T.nEc?Fs(T.ecart):"—") + '</td></tr></tfoot></table></div>');
+
+  var dep = [];
+  L.forEach(function(j){ (j.detailDepenses||[]).forEach(function(m){
+    dep.push({date:j.date, l:m.l, d:m.d, s:m.s, m:+m.m||0}); }); });
+  h += carte("Dépenses de la semaine", F(T.dep),
+    (dep.length ? '<div class="scroll"><table><thead><tr><th>Jour</th><th>Département</th><th>Motif</th>' +
+      '<th>Payé depuis</th><th class="n">Montant</th></tr></thead><tbody>' +
+      dep.map(function(m){
+        return '<tr><td>' + court(m.date) + '</td><td>' + DEP_LIB[m.d] + '</td><td>' + esc(m.l) + '</td>' +
+          '<td>' + (m.s === "coffre" ? "caisse mise de côté" : "fond du jour") + '</td>' +
+          '<td class="n">' + F(m.m) + '</td></tr>';
+      }).join("") +
+      '</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">' + F(T.dep) + '</td></tr></tfoot></table></div>'
+      : '<div class="vide">Aucune dépense sur cette semaine.</div>'));
+
+  var det = dernier.chargesDetail || [];
+  var parType = {};
+  det.forEach(function(c){ parType[c.t] = (parType[c.t]||0) + (+c.m||0); });
+  h += carte("Charges fixes et rentabilité", mois ? F(mois) + " par mois" : "",
+    '<div class="scroll"><table><tbody>' +
+    Object.keys(parType).sort(function(a,b){ return parType[b]-parType[a]; }).map(function(k){
+      return '<tr><td>' + esc(k) + '</td><td class="n">' + F(parType[k]*12/52) + '</td>' +
+        '<td></td><td class="n"></td></tr>';
+    }).join("") +
+    '<tr><td><b>Charges de la semaine</b></td><td class="n"><b>' + F(T.charges) + '</b></td>' +
+      '<td>Marge brute</td><td class="n">' + F(T.marge) + '</td></tr>' +
+    '<tr><td></td><td class="n"></td><td>Dépenses variables</td><td class="n">−' + F(T.dep) + '</td></tr>' +
+    '<tr><td></td><td class="n"></td><td>Charges fixes</td><td class="n">−' + F(T.charges) + '</td></tr>' +
+    '<tr><td></td><td class="n"></td><td><b>Résultat net</b></td><td class="n"><b>' + F(T.resultat) + '</b></td></tr>' +
+    '</tbody></table></div>' +
+    (T.seuil !== null
+      ? '<p class="note">Recette minimale pour tout couvrir : <b>' + F(T.seuil) + '</b> par jour, <b>' +
+        F(T.seuil*7) + '</b> par semaine. ' +
+        (T.caJour >= T.seuil ? "Objectif tenu." : "Il manque " + F(T.seuil - T.caJour) + " par jour.") + '</p>'
+      : ""));
+
+  h += '<div class="verser"><span>Résultat net de la semaine — charges fixes comprises</span>' +
+       '<b>' + F(T.resultat) + '</b></div>';
+  h += '<p class="note">' + T.bouteilles + ' bouteilles et ' + T.plats + ' plats servis. ' +
+       'Capital engagé en stock : ' + F(T.achats + T.marche) + '. ' +
+       'Établi depuis les journées publiées par le poste du bar.</p>';
+  return h;
+}
+
+/* ------------------------------------------------- une journée, comme au bar */
+function ficheJour(j){
+  var c = j.detailCaisse || {}, k = j.coffre || {};
   var li = function(l, a, cls){
     return "<li><span>" + l + '</span><span class="a"' +
       (cls ? ' style="color:var(--' + cls + ')"' : "") + ">" + a + "</span></li>";
   };
   var tot = function(l, a){ return '<li class="tot"><span>' + l + '</span><span class="a">' + a + "</span></li>"; };
-  var D = j.departements || {};
-  var nomDep = {bar:"Bar", cuisine:"Cuisine", billard:"Billard", general:"Général"};
+  var moins = function(v){ v = Math.round(+v||0); return v ? "−" + F(v) : F(0); };
+  var D = j.departements || {}, M = j.marges || {};
 
-  $("fiche").innerHTML =
-    "<h3>" + court(j.date) + "</h3>" +
-    '<p class="quand">' + heure(j.ouvertA) + " → " + (j.clotureA ? heure(j.clotureA) : "en cours") +
-      (j.signature ? " · signé " + esc(j.signature) : "") + "</p>" +
+  var h = '<div class="card"><div class="navjour">' +
+    '<button class="btn" id="jPrec"' + (iJour >= journees.length-1 ? " disabled":"") + '>←</button>' +
+    '<b>' + court(j.date) + '</b>' +
+    '<button class="btn" id="jSuiv"' + (iJour <= 0 ? " disabled":"") + '>→</button></div>' +
+    '<p class="note" style="margin:0 0 14px;text-align:center">' + heure(j.ouvertA) + " → " +
+      (j.clotureA ? heure(j.clotureA) : "en cours") +
+      (j.signature ? " · signé " + esc(j.signature) : "") +
+      (j.statut !== "cloturee" ? ' · <span class="puce warn">service en cours</span>' : "") + '</p>' +
 
-    '<div class="grp"><h4>Ce qui a été vendu</h4><ul class="lignes">' +
-      li("Bar", F(j.caBar)) + li("Cuisine", F(j.caCuisine)) + li("Billard", F(j.billard)) +
-      tot("Chiffre d'affaires", F(j.caTotal)) + "</ul></div>" +
+    '<div class="tuiles">' +
+    tuile("CA du jour", F(j.caTotal), "bar " + F(j.caBar) + " · cuisine " + F(j.caCuisine)) +
+    tuile("Marge brute", F(j.marge), pct(j.marge, j.caTotal) + " du CA") +
+    tuile("Revenu net", F(j.net), "après " + F(j.depenses) + " de dépenses", (+j.net||0) >= 0 ? "pos":"neg") +
+    tuile("Écart de caisse", j.especesComptees ? Fs(j.ecart) : "—",
+          j.especesComptees ? "comptées moins attendues" : "pas encore pointée",
+          (+j.ecart||0) < 0 ? "neg" : ((+j.ecart||0) > 0 ? "pos" : "")) +
+    '</div></div>';
 
-    '<div class="grp"><h4>Encaissements</h4><ul class="lignes">' +
-      li("Orange Money", F(j.orangeMoney)) + li("MTN MoMo", F(j.mtnMomo)) +
-      li("Espèces attendues", F(j.especesAttendues)) +
-      li("Espèces comptées", F(j.especesComptees)) +
-      li("Écart", Fs(j.ecart), (+j.ecart||0) < 0 ? "neg" : ((+j.ecart||0) > 0 ? "pos" : "")) +
-      "</ul></div>" +
+  if(+j.chargesJour){
+    var tx = (+j.caTotal||0) ? (+j.marge||0)/(+j.caTotal||0) : 0;
+    var cible = tx > 0 ? ((+j.chargesJour||0) + (+j.depenses||0)) / tx : null;
+    if(cible !== null){
+      var ok2 = (+j.caTotal||0) >= cible;
+      h += carte("Objectif du jour", "",
+        '<ul class="lignes"><li><span>Recette nécessaire</span><span class="a">' + F(cible) + '</span></li>' +
+        '<li><span>Recette réalisée</span><span class="a">' + F(j.caTotal) + '</span></li>' +
+        '<li class="tot"><span>' + (ok2 ? "Au-delà de l\'objectif" : "Il manque") + '</span>' +
+        '<span class="a" style="color:var(--' + (ok2?"pos":"neg") + ')">' +
+        F(Math.abs((+j.caTotal||0) - cible)) + '</span></li></ul>' +
+        '<p class="note">Couvre ' + F(j.chargesJour) + ' de charges fixes et ' + F(j.depenses) + ' de dépenses du jour.</p>');
+    }
+  }
+  h += carte("Ce qui a été vendu", "",
+    '<ul class="lignes">' + li("Bar", F(j.caBar)) + li("Cuisine", F(j.caCuisine)) +
+    li("Billard", F(j.billard)) + tot("Chiffre d'affaires", F(j.caTotal)) + '</ul>' +
+    '<p class="note">' + (j.bouteilles||0) + " bouteilles, " + (j.plats||0) + " plats.</p>");
 
-    '<div class="grp"><h4>Résultat</h4><ul class="lignes">' +
-      li("Marge brute", F(j.marge)) + li("Dépenses", "−" + F(j.depenses), "neg") +
-      tot("Revenu net", F(j.net)) + "</ul></div>" +
+  h += carte("Comment il a été encaissé", "",
+    '<ul class="lignes">' + li("Orange Money", F(j.orangeMoney)) + li("MTN MoMo", F(j.mtnMomo)) +
+    li("Espèces", F(c.especes != null ? c.especes : (+j.caTotal||0)-(+j.orangeMoney||0)-(+j.mtnMomo||0))) +
+    '</ul>');
 
-    (Object.keys(D).length
-      ? '<div class="grp"><h4>Par département</h4><ul class="lignes">' +
-        ["bar","cuisine","billard","general"].map(function(k){
-          var d = D[k]; if(!d || (!d.recettes && !d.depenses)) return "";
-          return li(nomDep[k] + ' <span style="color:var(--muted)">' + F(d.recettes) +
-                    " − " + F(d.depenses) + "</span>", F(d.net), (+d.net||0) < 0 ? "neg" : "");
-        }).join("") + "</ul></div>"
-      : "") +
+  h += carte("Caisse du jour", "",
+    '<ul class="lignes">' +
+    li("Fond de caisse du matin", F(c.fond)) +
+    (c.billardEspeces ? li("Billard (espèces)", F(c.billardEspeces)) : "") +
+    li("Entrées diverses", F(c.entrees)) +
+    li("Dépenses", moins(c.sorties), c.sorties ? "neg" : "") +
+    li("Remboursements", moins(c.rembours), c.rembours ? "neg" : "") +
+    li("Achats de casiers", (c.achatsSrc === "caisse" ? "−" : "") + F(c.achats) +
+       ' <span style="color:var(--muted);font-size:11px">' +
+       ({caisse:"du fond", coffre:"des versements", hors:"hors caisse"}[c.achatsSrc] || "") + "</span>") +
+    ((c.impaye||0) ? li("Factures non payées", moins(c.impaye), "neg") : "") +
+    li("Espèces attendues", F(j.especesAttendues)) +
+    li("Espèces comptées", F(j.especesComptees)) +
+    li("Fond laissé pour demain", moins(j.fondDemain), j.fondDemain ? "neg" : "") +
+    tot("Écart", j.especesComptees ? Fs(j.ecart) : "—") +
+    '</ul>' +
+    '<div class="verser"><span>Montant versé</span><b>' + F(j.aVerser) + '</b></div>');
 
-    '<div class="verser"><span>Montant versé</span><b>' + F(j.aVerser) + "</b></div>" +
+  if(k.verse || k.utilise || k.solde){
+    h += carte("Caisse mise de côté", "",
+      '<ul class="lignes">' + li("Versé ce soir", F(k.verse)) +
+      li("Utilisé ce jour", moins(k.utilise), k.utilise ? "neg" : "") +
+      tot("Solde après la journée", F(k.solde)) + '</ul>');
+  }
 
-    (j.top && j.top.length
-      ? '<div class="grp"><h4>Boissons les plus vendues</h4><ul class="lignes">' +
-        j.top.map(function(t){
-          return li(esc(t.nom) + ' <span style="color:var(--muted)">× ' + t.quantite + "</span>", F(t.ca));
-        }).join("") + "</ul></div>"
-      : "") +
+  if(Object.keys(D).length){
+    h += carte("Par département", "",
+      '<ul class="lignes">' + DEPS.map(function(x){
+        var d = D[x]; if(!d || (!d.recettes && !d.depenses)) return "";
+        return li(DEP_LIB[x] + ' <span style="color:var(--muted);font-size:11.5px">' +
+          F(d.recettes) + " − " + F(d.depenses) + (M[x] != null ? " · marge " + F(M[x]) : "") + "</span>",
+          F(d.net), (+d.net||0) < 0 ? "neg" : "");
+      }).join("") + '</ul>');
+  }
 
-    '<p class="note">' + (j.bouteilles||0) + " bouteilles, " + (j.plats||0) + " plats. " +
-      "Fond laissé pour le lendemain : " + F(j.fondDemain) + ". " +
-      "Publié le " + (j.majLe ? new Date(j.majLe).toLocaleString("fr-FR") : "—") + ".</p>" +
+  if((j.factures || []).length){
+    h += carte("Factures non payées", F(j.impaye || 0),
+      '<ul class="lignes">' + j.factures.map(function(f){
+        return li(esc(f.n||"—") + ' <span style="color:var(--muted);font-size:11.5px">' +
+          (DEP_LIB[f.d]||"Général") + (f.c ? " · " + esc(f.c) : "") + (f.p ? " · réglée" : "") + "</span>",
+          F(f.m), f.p ? "" : "neg");
+      }).join("") + '</ul>' +
+      '<p class="note">Retirées des espèces attendues de ce jour.</p>');
+  }
+  if((j.detailDepenses || []).length){
+    h += carte("Dépenses du jour", F(j.depenses),
+      '<ul class="lignes">' + j.detailDepenses.map(function(m){
+        return li(esc(m.l) + ' <span style="color:var(--muted);font-size:11.5px">' + DEP_LIB[m.d] +
+          " · " + (m.s === "coffre" ? "versements" : "fond") + "</span>", F(m.m));
+      }).join("") + '</ul>');
+  }
 
-    '<button class="btn" id="btnFermeFiche" style="margin-top:14px;width:100%">Fermer</button>';
-  $("voile").hidden = false;
+  if((j.detailBar || []).length){
+    h += carte("Boissons vendues", j.detailBar.length + " références",
+      '<div class="scroll"><table><thead><tr><th>Boisson</th><th class="n">Qté</th>' +
+      '<th class="n">CA</th><th class="n">Marge</th></tr></thead><tbody>' +
+      j.detailBar.slice().sort(function(a,b){ return b.ca - a.ca; }).map(function(x){
+        return '<tr><td>' + esc(x.n) + '</td><td class="n">' + x.q + '</td>' +
+          '<td class="n">' + F(x.ca) + '</td><td class="n">' + F(x.mg) + '</td></tr>';
+      }).join("") + '</tbody></table></div>');
+  }else if((j.top || []).length){
+    h += carte("Boissons les plus vendues", "",
+      '<ul class="lignes">' + j.top.map(function(t){
+        return li(esc(t.nom) + ' <span style="color:var(--muted)">× ' + t.quantite + "</span>", F(t.ca));
+      }).join("") + '</ul>' + avertDetail([j]));
+  }
+
+  if((j.detailCuisine || []).length){
+    h += carte("Plats servis", "",
+      '<ul class="lignes">' + j.detailCuisine.map(function(x){
+        return li(esc(x.n) + ' <span style="color:var(--muted)">× ' + x.q + "</span>", F(x.ca));
+      }).join("") + '</ul>');
+  }
+
+  h += '<p class="note">Publié le ' + (j.majLe ? new Date(j.majLe).toLocaleString("fr-FR") : "—") + ".</p>";
+  return h;
 }
 
 /* ------------------------------------------------- événements */
@@ -375,28 +904,53 @@ $("btnProjet").addEventListener("click", function(){
   $("champsProjet").hidden = false; $("btnProjet").hidden = true;
 });
 $("btnSortie").addEventListener("click", function(){ oublie(); montreConnexion(""); });
+$("nav").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-v]"); if(!b) return;
+  Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
+    x.setAttribute("aria-selected", x === b ? "true" : "false");
+  });
+  vue = b.dataset.v; rend();
+  window.scrollTo(0,0);
+});
 $("seg").addEventListener("click", function(e){
   var b = e.target.closest("button[data-n]"); if(!b) return;
   Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
     x.setAttribute("aria-pressed", x === b ? "true" : "false");
   });
-  nJours = +b.dataset.n; rendBord();
+  nJours = +b.dataset.n; rend();
 });
-$("liste").addEventListener("click", function(e){
-  var b = e.target.closest("button[data-i]"); if(!b) return;
-  var L = nJours ? journees.slice(0, nJours) : journees;
-  ouvre(L[+b.dataset.i]);
+$("vue").addEventListener("input", function(e){
+  if(e.target && e.target.id === "rechFact"){
+    rechFact = e.target.value;
+    var pos = e.target.selectionStart;
+    rend();
+    var n = $("rechFact");
+    if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(_){} }
+  }
 });
-$("voile").addEventListener("click", function(e){
-  if(e.target === this || (e.target.id === "btnFermeFiche")) this.hidden = true;
+$("vue").addEventListener("click", function(e){
+  var j = e.target.closest("button[data-i]");
+  if(j){
+    iJour = +j.dataset.i + (nJours ? 0 : 0);
+    vue = "journee";
+    Array.prototype.forEach.call($("nav").querySelectorAll("button"), function(x){
+      x.setAttribute("aria-selected", x.dataset.v === "journee" ? "true" : "false");
+    });
+    rend(); window.scrollTo(0,0); return;
+  }
+  var sm = e.target.closest("tr[data-sem]");
+  if(sm){ semChoisie = sm.dataset.sem; vue = "rapport"; rend(); window.scrollTo(0,0); return; }
+  if(e.target.closest("#semRetour")){ vue = "semaine"; rend(); window.scrollTo(0,0); return; }
+  if(e.target.closest("#semPdf")){ window.print(); return; }
+  if(e.target.closest("#jPrec")){ iJour++; rend(); window.scrollTo(0,0); return; }
+  if(e.target.closest("#jSuiv")){ iJour--; rend(); window.scrollTo(0,0); return; }
 });
 ["mdp","mail","pid","key"].forEach(function(k){
   $(k).addEventListener("keydown", function(e){ if(e.key === "Enter") $("btnConn").click(); });
 });
-/* rafraîchissement discret quand on revient sur l'onglet */
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible" && !$("pBord").hidden){
-    lisJournees().then(rendBord, function(){});
+    lisJournees().then(rend, function(){});
   }
 });
 
